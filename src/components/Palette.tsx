@@ -10,7 +10,7 @@ const Palette = () => {
     if(selectedTileset)
         setTileNumber((selectedTileset.size.x / 16) * (selectedTileset.size.y / 16))
   },[selectedTileset])
-  
+
   return (
     <div className="palette"
         style={{ gridTemplateColumns: `repeat(${selectedTileset ? (selectedTileset.size.x / 16) : 0}, 1fr)` }}
@@ -19,7 +19,9 @@ const Palette = () => {
         <div
             style={{ 
                 backgroundImage: `url(${selectedTileset.image})`,
-                backgroundSize: selectedTileset.size.x * 100 + "%"
+                backgroundSize: 2100 + "%",
+                backgroundPositionX: ((idx % (selectedTileset.size.x / 16)) * -100) + "%",
+                backgroundPositionY: (Math.floor(idx / (selectedTileset.size.x / 16))) * -100 + "%",
             }}
         >{idx}</div>)}
     </div>
