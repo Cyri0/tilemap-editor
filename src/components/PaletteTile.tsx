@@ -1,3 +1,6 @@
+import { useContext } from "react"
+import { TilesetContext } from "../context/TilesetContext"
+
 type PalettePropsType = {
     idx: number,
     tilesPerRow: number,
@@ -5,11 +8,15 @@ type PalettePropsType = {
 }
 
 const PaletteTile = ({ idx, tilesPerRow, image }: PalettePropsType) => {
-
-    const tileCoordinates = {x: (Math.floor(idx / tilesPerRow)), y: (idx % tilesPerRow)}
+    const { selectTile } = useContext(TilesetContext)
+    const tileCoordinates = {y: (Math.floor(idx / tilesPerRow)), x: (idx % tilesPerRow)}
 
     return (
         <div
+            onClick={() => {
+                selectTile({x: tileCoordinates.x, y: tileCoordinates.y, image: image, tilesPerRow: tilesPerRow})
+                console.log("hi");
+            }}
             title={tileCoordinates.x + "," + tileCoordinates.y}
             style={{
                 backgroundImage: `url(${image})`,
