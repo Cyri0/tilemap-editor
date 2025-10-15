@@ -1,5 +1,6 @@
 import { useContext, useEffect, useState } from "react"
 import { TilesetContext } from "../context/TilesetContext"
+import PaletteTile from "./PaletteTile"
 
 const Palette = () => {
   const {selectedTileset} = useContext(TilesetContext)
@@ -16,12 +17,12 @@ const Palette = () => {
         style={{ gridTemplateColumns: `repeat(${selectedTileset ? (selectedTileset.size.x / 16) : 0}, 1fr)` }}
     >
         {tileNumber && selectedTileset && Array(tileNumber).fill("").map((_, idx) => 
-        <div
-            style={{ 
-                backgroundImage: `url(${selectedTileset.image})`,
-                backgroundSize: selectedTileset.size.x * 100 + "%"
-            }}
-        >{idx}</div>)}
+        <PaletteTile 
+          key={idx}
+          idx={idx}
+          image={selectedTileset.image} 
+          columnNumber={selectedTileset.size.x / 16} 
+        />)}
     </div>
   )
 }

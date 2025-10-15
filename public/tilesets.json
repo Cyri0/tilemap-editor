@@ -22,5 +22,13 @@
             "x": 400,
             "y": 176
         }
+    },
+    {
+        "name": "Bunny",
+        "image": "/Sprites/Characters/Bunny/SWORD/Bunny_Sword.png",
+        "size": {
+            "x":432,
+            "y": 192
+        }
     }
 ]
